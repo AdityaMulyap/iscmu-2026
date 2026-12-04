@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISCMU Guide</title>
+<meta name="description" content="What to do before you fly and in your first weeks in Pittsburgh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Inter:wght@400;600&display=swap">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --ink:#221A1B;
+    --ink-soft:#5F5557;
+    --maroon:#8E1B2E;
+    --maroon-deep:#5F1220;
+    --gold:#E2A33B;
+    --hairline:#E9E2DC;
+    --tint:#F8F4EF;
+    --control:#8A7F80;
+    --head:"ABeeZee", "Inter", system-ui, sans-serif;
+    --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-wrap:break-word}
+  h1,h2,h3,h4{font-family:var(--head);font-weight:400;line-height:1.25;color:var(--ink)}
+  p{margin:0 0 .85rem;max-width:68ch}
+  a{color:var(--maroon);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--maroon-deep);text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+  strong{font-weight:600}
+
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--white);color:var(--maroon);padding:10px 14px;border-radius:8px}
+  .skip:focus{top:12px}
+
+  /* Header band */
+  .band{position:relative;overflow:hidden;background:var(--maroon);color:var(--white)}
+  .band .kawung{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .band-inner{position:relative;max-width:1120px;margin:0 auto;padding:44px 20px 40px}
+  .band h1{margin:0;color:var(--white);font-size:clamp(2.6rem,11vw,4.25rem);line-height:1.05}
+  .band p{margin:.75rem 0 0;color:var(--tint);font-size:1.125rem;max-width:36ch}
+
+  /* Layout */
+  .layout{max-width:1120px;margin:0 auto}
+  .toc{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--hairline)}
+  .toc ol{display:flex;gap:2px;list-style:none;margin:0;padding:6px 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc a{display:flex;align-items:center;min-height:44px;padding:8px 12px;white-space:nowrap;color:var(--ink-soft);text-decoration:none;border-bottom:3px solid transparent;font-size:.9375rem}
+  .toc a:hover{color:var(--maroon)}
+  .toc a[aria-current="true"]{color:var(--maroon);font-weight:600;border-bottom-color:var(--gold)}
+  main{padding:0 20px 72px;max-width:800px}
+
+  @media (min-width:1000px){
+    .layout{display:grid;grid-template-columns:220px minmax(0,760px);gap:56px;padding:0 24px;justify-content:center}
+    .toc{top:0;align-self:start;border-bottom:0;background:none;padding-top:40px}
+    .toc ol{flex-direction:column;overflow:visible;padding:0;gap:0}
+    .toc a{white-space:normal;border-bottom:0;border-left:3px solid transparent;padding:8px 14px;min-height:40px;line-height:1.35}
+    .toc a[aria-current="true"]{border-left-color:var(--gold)}
+    main{padding:0 0 96px}
+  }
+
+  /* Sections */
+  .sec{padding-top:40px;margin-top:44px;border-top:1px solid var(--hairline);scroll-margin-top:64px}
+  .sec:first-child{border-top:0;margin-top:0;padding-top:32px}
+  @media (min-width:1000px){.sec{scroll-margin-top:24px}}
+  .sec h2{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font-size:clamp(1.6rem,5.5vw,2rem)}
+  .num{display:inline-grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--maroon);color:var(--white);font-family:var(--body);font-weight:600;font-size:1.05rem;line-height:1}
+  .sec h3{margin:2rem 0 .6rem;font-size:1.3rem;color:var(--maroon-deep)}
+  .sec h4{margin:1.1rem 0 .4rem;font-size:1.0625rem;color:var(--maroon-deep)}
+  .lead{color:var(--ink-soft)}
+  .small{font-size:.9375rem;color:var(--ink-soft)}
+  .count{margin:0 0 .6rem;font-size:.9375rem;color:var(--ink-soft)}
+
+  /* Settings panel */
+  .panel{border:1px solid var(--hairline);border-radius:12px;padding:20px}
+  .fields{display:grid;gap:18px}
+  @media (min-width:640px){.fields{grid-template-columns:1fr 1fr}.field-wide{grid-column:1 / -1}}
+  .field label{display:block;font-weight:600;margin-bottom:6px}
+  select,input[type="date"]{width:100%;min-height:48px;font:inherit;font-size:17px;color:var(--ink);background-color:var(--tint);border:1.5px solid var(--control);border-radius:10px;padding:10px 14px}
+  select{-webkit-appearance:none;appearance:none;padding-right:42px;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%235F5557' stroke-width='2' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 15px center}
+  input[type="date"]{-webkit-appearance:none;appearance:none;display:block}
+  input[type="date"]::-webkit-date-and-time-value{text-align:left}
+  .saved-note{margin:16px 0 0;font-size:.9375rem;color:var(--ink-soft)}
+  .arrival-note{margin:18px 0 0;padding:2px 0 2px 14px;border-left:4px solid var(--gold);font-size:1.0625rem}
+
+  /* Checkboxes */
+  input.tick{-webkit-appearance:none;appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--ink-soft);border-radius:7px;background:var(--white) no-repeat center / 18px 18px;cursor:pointer;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  input.tick:checked{background-color:var(--maroon);border-color:var(--maroon);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M3.5 9.4l3.6 3.6L14.6 5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  @media (forced-colors:active){input.tick{-webkit-appearance:auto;appearance:auto}}
+  @media (prefers-reduced-motion:no-preference){input.tick{transition:background-color .15s ease,border-color .15s ease}}
+  .field label.check-line{display:flex;align-items:center;gap:14px;min-height:48px;margin:0;cursor:pointer;font-weight:600}
+
+  /* Checklists */
+  .checklist{list-style:none;margin:0;padding:0;border-top:1px solid var(--hairline)}
+  .checklist li{border-bottom:1px solid var(--hairline)}
+  .check-row{display:flex;align-items:flex-start;gap:14px;min-height:52px;padding:12px 4px;cursor:pointer}
+  .check-row input.tick{margin-top:0}
+  .check-body{flex:1;min-width:0;padding-top:1px}
+  .when{display:block;font-weight:600;color:var(--maroon);font-size:.9375rem;line-height:1.4;margin-bottom:2px}
+  .check-row input:checked ~ .check-body .check-text{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1px}
+
+  /* Buttons */
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;font:inherit;font-weight:600;font-size:1rem;line-height:1.3;color:var(--maroon);background:var(--white);border:1.5px solid var(--maroon);border-radius:10px;cursor:pointer;text-align:center}
+  .btn:hover{background:var(--tint)}
+  .btn-primary{background:var(--maroon);color:var(--white)}
+  .btn-primary:hover{background:var(--maroon-deep);border-color:var(--maroon-deep)}
+  .btn-quiet{color:var(--ink);border-color:var(--control)}
+
+  /* Expandable rows */
+  .topics{border-top:1px solid var(--hairline);margin-top:1rem}
+  details.topic{border-bottom:1px solid var(--hairline)}
+  details.topic > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 4px;cursor:pointer;font-family:var(--head);font-size:1.1875rem;line-height:1.3;color:var(--ink)}
+  details.topic > summary::-webkit-details-marker{display:none}
+  details.topic > summary::after{content:"";flex:none;width:10px;height:10px;margin-right:8px;border-right:2px solid var(--maroon);border-bottom:2px solid var(--maroon);transform:translateY(-3px) rotate(45deg)}
+  details.topic[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+  @media (prefers-reduced-motion:no-preference){details.topic > summary::after{transition:transform .18s ease}}
+  details.topic > summary:hover{color:var(--maroon)}
+  .sum-extra{margin-left:auto;font-family:var(--body);font-size:.9375rem;color:var(--ink-soft)}
+  .topic-body{padding:2px 4px 22px}
+  .topic-body h4{margin:1.25rem 0 .4rem;font-size:1.0625rem;color:var(--maroon-deep)}
+  .topic-body h4:first-child{margin-top:.25rem}
+
+  ul.bullets{margin:0 0 .85rem;padding-left:1.3rem;max-width:68ch}
+  ul.bullets li{margin:0 0 .45rem;padding-left:.2rem}
+  ul.bullets li::marker{color:var(--maroon)}
+  ol.steps{margin:0 0 .85rem;padding-left:1.6rem;max-width:68ch}
+  ol.steps li{margin:0 0 .5rem;padding-left:.25rem}
+  ol.steps li::marker{color:var(--maroon);font-weight:600}
+
+  .note{padding:2px 0 2px 14px;border-left:4px solid var(--gold);margin:1.25rem 0}
+
+  /* Bordered boxes */
+  .boxes{display:grid;gap:14px;grid-template-columns:1fr}
+  @media (min-width:640px){
+    .banks{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .box{border:1px solid var(--hairline);border-radius:12px;padding:18px}
+  .box h3{margin:0 0 .3rem !important;font-size:1.25rem;color:var(--ink) !important}
+  .box p{margin:0 0 .7rem}
+  .box ul.bullets{margin-bottom:.7rem}
+  .box > :last-child{margin-bottom:0}
+  .tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:1.375rem;letter-spacing:.01em}
+
+  /* Calendar */
+  .dates{list-style:none;margin:0;padding:0}
+  .dates li{display:grid;grid-template-columns:8.75rem minmax(0,1fr);gap:4px 14px;padding:11px 4px;border-top:1px solid var(--hairline)}
+  .dates li:first-child{border-top:0}
+  .dates .d{font-weight:600;color:var(--maroon)}
+  .dates .ev-note{display:block;color:var(--ink-soft);font-size:.9375rem;margin-top:2px}
+  @media (max-width:420px){.dates li{grid-template-columns:1fr}}
+
+  /* Neighborhoods */
+  .hood{padding:16px 0;border-top:1px solid var(--hairline)}
+  .hood:first-of-type{border-top:0}
+  .hood h4{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 .5rem !important;font-size:1.1875rem;color:var(--maroon-deep)}
+  .hood p{margin:0 0 .5rem}
+  .pick{display:inline-block;font-family:var(--body);font-size:.875rem;font-weight:600;line-height:1.3;color:var(--ink);background:var(--gold);border-radius:999px;padding:3px 11px}
+  .hood.is-pick{border-left:4px solid var(--gold);padding-left:14px}
+
+  .addr{white-space:pre-line;background:var(--tint);border-radius:10px;padding:14px 16px;margin:0 0 .85rem;font-weight:600;max-width:none}
+  .links{list-style:none;margin:0;padding:0}
+  .links li{padding:8px 0;border-top:1px solid var(--hairline)}
+  .links li:first-child{border-top:0}
+
+  /* End */
+  .end{margin-top:48px;padding-top:32px;border-top:1px solid var(--hairline)}
+  .disclaimer{margin:28px 0}
+  .disclaimer h2{font-size:1.375rem;margin:0 0 .6rem}
+  .disclaimer p{color:var(--ink-soft)}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:20px;z-index:50;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--white);padding:12px 18px;border-radius:10px;font-size:1rem;opacity:0;pointer-events:none}
+  .toast.show{opacity:1}
+  @media (prefers-reduced-motion:no-preference){.toast{transition:opacity .2s ease}}
+
+  @media print{
+    @page{margin:14mm}
+    body{font-size:11.5pt;color:#000}
+    .toc,.skip,.toast,.btn,.actions,#about h2,#about .panel,#week-actions{display:none !important}
+    .band{background:none !important;color:#000}
+    .band .kawung{display:none}
+    .band-inner{padding:0 0 8px}
+    .band h1{color:#000;font-size:28pt}
+    .band p{color:#000}
+    .layout{display:block;max-width:none}
+    main{max-width:none;padding:0}
+    .sec{margin-top:18px;padding-top:14px;border-top:1px solid #bbb}
+    .sec:first-child{padding-top:0}
+    h1,h2,h3,h4,.sec h3,.topic-body h4,.hood h4{color:#000 !important}
+    .num{background:none;color:#000;border:1.5px solid #000}
+    a{color:#000}
+    .lead,.small,.count,.disclaimer p,.dates .ev-note{color:#222}
+    .dates .d,.when{color:#000}
+    details.topic > summary::after{display:none}
+    details.topic > summary{min-height:0;padding:8px 0}
+    .addr{background:none;border:1px solid #bbb}
+    .pick{background:none;border:1px solid #000}
+    h2,h3,h4,summary{break-after:avoid}
+    .checklist li,.dates li,.box,.hood,ul.bullets li,ol.steps li,.note,.addr{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="band">
+  <svg class="kawung" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="kawung" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <g fill="#87192C" stroke="#992739" stroke-width="1">
+          <ellipse cx="14" cy="28" rx="12.5" ry="7.5"/>
+          <ellipse cx="42" cy="28" rx="12.5" ry="7.5"/>
+          <ellipse cx="28" cy="14" rx="7.5" ry="12.5"/>
+          <ellipse cx="28" cy="42" rx="7.5" ry="12.5"/>
+        </g>
+        <g fill="#992739">
+          <circle cx="28" cy="28" r="2"/>
+          <circle cx="0" cy="0" r="2"/>
+          <circle cx="56" cy="0" r="2"/>
+          <circle cx="0" cy="56" r="2"/>
+          <circle cx="56" cy="56" r="2"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#kawung)"/>
+  </svg>
+  <div class="band-inner">
+    <h1>ISCMU Guide</h1>
+    <p>What to do before you fly and in your first weeks in Pittsburgh.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Sections of this guide">
+    <ol>
+      <li><a href="#about">About you</a></li>
+      <li><a href="#fly">1. Before you fly</a></li>
+      <li><a href="#docs">2. Documents and visa</a></li>
+      <li><a href="#week">3. Your first week</a></li>
+      <li><a href="#bank">Open a bank account</a></li>
+      <li><a href="#dates">CMU dates</a></li>
+      <li><a href="#program">For your program</a></li>
+      <li id="nav-family" hidden><a href="#family">Bringing your family</a></li>
+      <li><a href="#living">Living in Pittsburgh</a></li>
+      <li><a href="#help">Help and safety</a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+
+    <section class="sec" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About you</h2>
+      <div class="panel">
+        <div class="fields">
+          <div class="field">
+            <label for="set-program">Program</label>
+            <select id="set-program">
+              <option value="first_year">First-Year (Undergraduate)</option>
+              <option value="masters" selected>Master's / Graduate</option>
+              <option value="heinz">Heinz College (Master's)</option>
+              <option value="tepper_mba">Tepper MBA</option>
+              <option value="mscf">Computational Finance (MSCF)</option>
+              <option value="phd">PhD / Doctoral</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="arrival">Arrival date</label>
+            <input type="date" id="arrival" value="">
+          </div>
+          <div class="field">
+            <label for="housing">Where you will live</label>
+            <select id="housing"></select>
+          </div>
+          <div class="field field-wide">
+            <label class="check-line" for="bring-family">
+              <input type="checkbox" class="tick" id="bring-family">
+              <span>I am bringing my spouse or children</span>
+            </label>
+          </div>
+        </div>
+        <p class="saved-note">Nothing is sent anywhere. Your choices and ticks stay in this browser on this device.</p>
+      </div>
+      <p class="arrival-note" id="arrival-note" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="sec" id="fly" aria-labelledby="fly-h">
+      <h2 id="fly-h"><span class="num">1</span>Before you fly</h2>
+      <p class="count" id="count-fly" aria-live="polite"></p>
+      <ul class="checklist" id="list-fly"></ul>
+    </section>
+
+    <section class="sec" id="docs" aria-labelledby="docs-h">
+      <h2 id="docs-h"><span class="num">2</span>Documents and visa</h2>
+      <p class="count" id="count-docs" aria-live="polite"></p>
+      <ul class="checklist" id="list-docs"></ul>
+
+      <div class="topics">
+        <details class="topic" data-key="visa">
+          <summary>How the visa process works</summary>
+          <div class="topic-body">
+            <ol class="steps">
+              <li>Receive your I-20 or DS-2019 from CMU.</li>
+              <li>Fill out and pay for the DS-160 online, then print the confirmation. You can pay in cash at CIMB or by bank transfer.</li>
+              <li>Register and pay the SEVIS fee at <a href="https://fmjfee.com/i901fee/index.html" target="_blank" rel="noopener">fmjfee.com</a>, then print the receipt.</li>
+              <li>Book your visa interview at <a href="http://www.ustraveldocs.com/id" target="_blank" rel="noopener">ustraveldocs.com/id</a> and print the appointment.</li>
+            </ol>
+            <h4>What recent students saw</h4>
+            <ul class="bullets">
+              <li>The I-20 or DS-2019 took about 4 to 5 weeks to arrive, sometimes longer. Plan around it.</li>
+              <li>Book your interview as soon as your I-20 arrives. Recently, it took about one to three weeks from the interview to having the visa in hand.</li>
+              <li>Social media checks are now standard. Clean up your accounts before you even fill out the DS-160. Many people got a yellow slip (form 221g), which was only a social media review, and still had the visa within about a week.</li>
+              <li>Flights sell out and many go through Japan, so book early.</li>
+              <li>Most LPDP students this year got an F-1 visa, but it depends on the wording in your Letter of Guarantee.</li>
+            </ul>
+            <h4>If you are on a J-1</h4>
+            <ul class="bullets">
+              <li>If your visa expires before your program ends, you only need to renew it if you plan to leave the US and come back after it expires.</li>
+              <li>Academic Training lets you work after your studies for up to 18 months, or the length of your study, whichever is shorter.</li>
+              <li>The J-1 comes with a rule to spend two years back home after the program before you can get some other US visas. This does not affect LPDP holders.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec" id="week" aria-labelledby="week-h">
+      <h2 id="week-h"><span class="num">3</span>Your first week</h2>
+      <p class="lead" id="week-lead"></p>
+      <p class="count" id="count-week" aria-live="polite"></p>
+      <ul class="checklist" id="list-week"></ul>
+      <div class="actions" id="week-actions" hidden>
+        <button type="button" class="btn btn-primary" data-action="week-ics">Add these tasks to my calendar</button>
+      </div>
+    </section>
+
+    <section class="sec" id="bank" aria-labelledby="bank-h">
+      <h2 id="bank-h">Open a bank account</h2>
+      <div class="boxes banks">
+        <div class="box">
+          <h3>PNC</h3>
+          <p class="small">On-campus branch on the ground floor of the Cohon University Center.</p>
+          <p><strong>Bring:</strong></p>
+          <ul class="bullets">
+            <li>Passport</li>
+            <li>CMU student ID</li>
+            <li>A working US phone number</li>
+          </ul>
+          <p>The most common bank in Pittsburgh, with no admin fee. Get the PNC app to see your balance, lock your card, and use Zelle.</p>
+        </div>
+        <div class="box">
+          <h3>Bank of America</h3>
+          <p class="small">Book ahead. The campus branch fills up at move-in.</p>
+          <p><strong>Bring:</strong></p>
+          <ul class="bullets">
+            <li>Passport</li>
+            <li>A US phone number</li>
+            <li>A US address</li>
+          </ul>
+          <p>Approval usually takes 7 to 15 business days. The app is not in the Indonesian App Store, so change your store country first.</p>
+          <p><a href="https://secure.bankofamerica.com/secure-mycommunications/public/appointments/" target="_blank" rel="noopener">Book an appointment</a></p>
+        </div>
+        <div class="box">
+          <h3>Chase</h3>
+          <p class="small">Open an account in person at any branch. There is one on Craig Street.</p>
+          <p><strong>Bring:</strong></p>
+          <ul class="bullets">
+            <li>Passport</li>
+            <li>Form I-20</li>
+            <li>CMU student ID</li>
+            <li>A working US phone number</li>
+          </ul>
+          <p>A Chase credit card needs some US credit history first, which means you will need an SSN.</p>
+        </div>
+      </div>
+
+      <h3>What happens when you open an account</h3>
+      <ol class="steps">
+        <li>Make an appointment with the bank.</li>
+        <li>Bring your I-20 or DS-2019 and your passport.</li>
+        <li>Fill out the application form in person.</li>
+        <li>Wait about 24 hours for your online banking to start working.</li>
+        <li>Wait about 5 business days for your card to arrive by mail.</li>
+      </ol>
+
+      <p class="note"><strong>Moving money.</strong> Zelle is built into each bank app. It is the easiest free way to send money to other people. Venmo is common when you buy things from people on marketplaces. To install it, change your App Store country. Your SSN, or your denial letter, is what lets you get a PA ID and a driver's license.</p>
+    </section>
+
+    <section class="sec" id="dates" aria-labelledby="dates-h">
+      <h2 id="dates-h">CMU dates 2026 to 2027</h2>
+      <p class="lead">The full 2026 to 2027 year. CMU has no separate winter term, only the break between Fall and Spring.</p>
+      <p class="note" id="sep-cal" hidden><strong>Note.</strong> <span id="sep-name"></span> runs on its own academic calendar. Use these dates as a campus reference, but confirm your real add, drop, and exam deadlines with your program and the official calendar.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-action="cal-ics">Add all dates to my calendar</button>
+      </div>
+      <p class="small">This adds the whole 2026 to 2027 year to Google Calendar or Apple Calendar at once.</p>
+      <div class="topics" id="cal-terms"></div>
+    </section>
+
+    <section class="sec" id="program" aria-labelledby="program-h">
+      <h2 id="program-h">For your program</h2>
+
+      <h3>Bookmark these</h3>
+      <ul class="links">
+        <li><a href="https://map.concept3d.com/?id=192" target="_blank" rel="noopener">Campus map</a></li>
+        <li><a href="https://www.cmu.edu/hub/calendar/" target="_blank" rel="noopener">Academic calendar</a></li>
+        <li><a href="https://s3.andrew.cmu.edu/sio/mpa/" target="_blank" rel="noopener">SIO</a> (Student Information Online, CMU's student records site)</li>
+        <li><a href="https://enr-apps.as.cmu.edu/open/SOC/SOCServlet" target="_blank" rel="noopener">Schedule of classes</a></li>
+        <li><a href="https://canvas.cmu.edu/" target="_blank" rel="noopener">Canvas</a> (the course website)</li>
+      </ul>
+
+      <div id="block-first-year" hidden>
+        <h3>First-year setup</h3>
+        <p>Finish the CMU first-year checklist before the term starts: <a href="https://www.cmu.edu/first-year-orientation/preparing-for-cmu/index.html" target="_blank" rel="noopener">preparing for CMU</a>.</p>
+        <p>Packing for a dorm room: <a href="https://www.cmu.edu/housing/resident-services/what-to-bring.html" target="_blank" rel="noopener">what to bring to campus</a>.</p>
+      </div>
+
+      <div id="block-grad">
+        <h3>Getting started as a graduate student</h3>
+        <p>Course registration is already open in SIO, so you can start now. Course materials and assignment submissions are in Canvas.</p>
+        <p>If you want a summer internship next year, start applying now. Use the campus career advisors and set up short informal meetings with alumni.</p>
+        <p>A few habits that help: read the material before class, work on assignments early, ask for an extension before the week when everything is due, and speak up in class to build your network.</p>
+        <p>Plan your fall schedule with the student-built tool at <a href="https://courses.scottylabs.org/" target="_blank" rel="noopener">courses.scottylabs.org</a>.</p>
+        <p>Look into the Swartz Center programs early. Both open at the very start of the semester and are competitive. The CSL Fellows program is open to graduate students and comes with a stipend of around $4,000. The James R. Swartz Entrepreneurial Fellows program is only for first-semester graduate students, so research it now.</p>
+      </div>
+
+      <div id="block-address" hidden>
+        <h3>Your campus mailing address</h3>
+        <p>Anything you order online comes to the campus mail office. Use this exact format:</p>
+        <p class="addr">First name Last name
+5032 Forbes Avenue
+SMC ####
+Pittsburgh, PA 15289</p>
+        <p>Find your SMC number (your campus mailbox number) in SIO under My Info, then Campus Address.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="family" aria-labelledby="family-h" hidden>
+      <h2 id="family-h">Bringing your family</h2>
+
+      <h3>Before you leave Indonesia</h3>
+      <p>Your spouse and children travel on F-2 or J-2 visas, so prepare their paperwork together with yours.</p>
+      <h4>Passports for the kids</h4>
+      <ul class="bullets">
+        <li>The immigration office at Soekarno-Hatta airport is a good place to get children's passports. Slots are usually open, the staff are professional, and it tends to run on time.</li>
+      </ul>
+      <h4>Documents for the kids</h4>
+      <ul class="bullets">
+        <li>Prepare their vaccine records, birth certificates, and any school reports or progress notes before you leave.</li>
+      </ul>
+      <h4>Packing</h4>
+      <ul class="bullets">
+        <li>Pack light. Rice and Indomie are easy to find in Pittsburgh.</li>
+        <li>Allow more than 5 hours at transit points when you travel with family.</li>
+      </ul>
+
+      <h3>Flying with young children</h3>
+      <ul class="bullets">
+        <li>Bring a foldable stroller that fits in the cabin.</li>
+        <li>Pack snacks the kids already like: roti, kue, permen.</li>
+        <li>A neck pillow helps on the long flight.</li>
+        <li>Load an iPad with movies before you leave and charge it fully. Buy and download films on the Indonesian Apple Store first, since the US store is different.</li>
+      </ul>
+
+      <h3>When you land</h3>
+      <p>Let ISCMU know if you need a pickup. They cannot promise it, but they will try.</p>
+      <h4>Short-term housing</h4>
+      <ul class="bullets">
+        <li>Airbnb has plenty of options for the first few days.</li>
+        <li>Ask Klompencapir. A spare bedroom may be free for a night or two.</li>
+        <li>Mozart Management is worth checking for short-term rentals.</li>
+      </ul>
+
+      <h3>Housing and schools</h3>
+      <ul class="bullets">
+        <li>Look at family-friendly neighborhoods near Mellon, Frick, and Schenley parks. Families have settled around East Liberty and the edge of Highland Park. These areas are roomier and a short drive to Target, Trader Joe's, and Giant Eagle.</li>
+        <li>Squirrel Hill has lots of free playgrounds and is a popular choice.</li>
+        <li>With toddlers, a townhouse or a taller building is quieter. Noise travels easily in many three-floor apartments. Carlyle Arms and Kenmawr are decent two-bedroom options.</li>
+        <li>Try to live within walking distance of your child's school. It saves money.</li>
+        <li>Find schools on the <a href="https://www.pghschools.org/about/enrollment/home" target="_blank" rel="noopener">Pittsburgh Public Schools</a> enrollment site. You can only register once you have an address, so this happens after you arrive.</li>
+        <li>The age cut-off is September 1, and schools are strict about it. A recommendation letter plus a screening can sometimes place your child in the right grade.</li>
+      </ul>
+
+      <h3>Getting set up</h3>
+      <ul class="bullets">
+        <li>A car makes family life much easier, so think about leasing or buying one.</li>
+        <li>Get your PA driver's license early, since you will be staying more than a year.</li>
+        <li>WIC and SNAP are support programs that can help with food costs.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="living" aria-labelledby="living-h">
+      <h2 id="living-h">Living in Pittsburgh</h2>
+      <p class="lead">The full ISCMU guidebook, sorted by the things you will look up most. Tap a topic to open it.</p>
+
+      <div class="topics">
+        <details class="topic" data-key="g-phones">
+          <summary>Phones and Wi-Fi</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>Campus Wi-Fi is called CMU-SECURE. It works in every building and dorm.</li>
+              <li>AT&amp;T has the best coverage near campus and a 10% student discount. Prepaid costs roughly $300 to $350 a year.</li>
+              <li>Mint Mobile is cheap and popular. It runs on T-Mobile and uses an eSIM.</li>
+              <li>Visible by Verizon is the cheapest unlimited plan if you pay yearly, about $275, or $23 a month. It runs on Verizon, so it works best in rural areas and national parks.</li>
+              <li>Plans are cheaper in a group, so team up with other students.</li>
+              <li>If you use an eSIM, you can set it up before you arrive.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-housing">
+          <summary>Finding housing</summary>
+          <div class="topic-body">
+            <h4>What it costs</h4>
+            <ul class="bullets">
+              <li>A room in a shared house costs roughly $800 to $1,000 a month per person. An apartment on your own is usually $1,200 or more.</li>
+              <li>Sharing is normal. Students often share a house in groups of two, three, or even six. It is easy to find roommates through the group chat for incoming students.</li>
+              <li>Always check what the rent includes. Gas, electricity, and water costs vary and add up in winter. One building charged a flat $100 per person for all three.</li>
+              <li>Watch for hidden fees and ask about them early.</li>
+            </ul>
+            <h4>Where to search</h4>
+            <ul class="bullets">
+              <li>The CMU off-campus housing listings: <a href="https://offcampus.housing.cmu.edu/listing" target="_blank" rel="noopener">offcampus.housing.cmu.edu</a>.</li>
+              <li>Zillow, Trulia, and Rent.com. Each incoming class also has a Fall housing group chat for finding places and roommates.</li>
+              <li>Many good places are never listed online. They only show up by phone, so call around too.</li>
+            </ul>
+            <h4>Check the landlord first</h4>
+            <ul class="bullets">
+              <li>Look up the landlord or rental company on <a href="https://rateyinzlandlord.com/" target="_blank" rel="noopener">rateyinzlandlord.com</a>, and search for them on the Pittsburgh page on Reddit (r/pittsburgh), before you sign.</li>
+            </ul>
+            <h4>Renting from Indonesia</h4>
+            <ul class="bullets">
+              <li>You can rent a place before you land. Ask for a video viewing over Zoom, and ask for the latest photos or videos.</li>
+              <li>If a Zillow form asks for a US phone number, enter a placeholder number, add your email, and write "contact via email only" with your WhatsApp number and country code.</li>
+              <li>If they ask for an SSN, explain that international students usually do not have one yet, and ask to work around it.</li>
+              <li>Your first place will not be perfect. You cannot see everything online, so leave room to move later.</li>
+            </ul>
+            <h4>Finding a roommate</h4>
+            <ul class="bullets">
+              <li>Get to know someone before you agree to live together. Talk about your sleeping, eating, cooking, and cleaning habits.</li>
+              <li>Write down what you agree on and both sign it: how you split utilities and groceries, chores, and who pays for damage.</li>
+            </ul>
+            <h4>Spotting scams</h4>
+            <ul class="bullets">
+              <li>A message that says "Kindly take a screenshot" usually comes from a scammer. If a deal looks too good, it probably is. No deposit at all is also suspicious.</li>
+              <li>Check prices with a current student before you pay anything.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-hoods">
+          <summary>Neighborhoods near campus</summary>
+          <div class="topic-body" id="hoods-body"></div>
+        </details>
+
+        <details class="topic" data-key="g-transport">
+          <summary>Getting around</summary>
+          <div class="topic-body">
+            <h4>From the airport when you land</h4>
+            <ul class="bullets">
+              <li>When you first arrive you will have a lot of luggage, so take a Lyft or Uber, not the bus. It costs around $60 to the CMU area and takes about 30 minutes. If you arrive with family, you may need two cars.</li>
+              <li>The 28X airport bus is the cheapest way in: free with a CMU card, $2.50 without, and about an hour and fifteen minutes. It is hard to manage with all your bags, so save it for later trips.</li>
+            </ul>
+            <h4>Around town</h4>
+            <ul class="bullets">
+              <li>City buses (PRT) are free once you register with your CMU email. Track them with the Transit app or Google Maps.</li>
+              <li>The CMU shuttle needs your CMU ID and is reliable. Track it with the Ride Systems app. Common stops are Morewood Garden and the University Center.</li>
+              <li>Walking is fine in good weather. From winter on, wear non-slip shoes and watch for ice you cannot see on the pavement (black ice). Carry an umbrella, because the weather changes fast.</li>
+            </ul>
+            <h4>Renting a car</h4>
+            <ul class="bullets">
+              <li>Enterprise and Zipcar are the common options. You need a US credit card, a valid ID, and a driver's license.</li>
+            </ul>
+            <h4>Driving on your own license</h4>
+            <ul class="bullets">
+              <li>To drive here, your Indonesian license plus your passport is enough. An international driving permit (the grey booklet) is strongly recommended but not required in Pennsylvania. It is cheap, so make one before you leave.</li>
+              <li>You do not need a car for campus. Parking is expensive and buses are easy. A car mainly helps with groceries and with family life. Pittsburgh is easy to drive and park in.</li>
+              <li>To buy a car from a dealer, you will usually need a US license or a state ID.</li>
+            </ul>
+            <h4>Driver's license and PA ID</h4>
+            <ul class="bullets">
+              <li>After you have your SSN or denial letter, go to PennDOT. No appointment needed.</li>
+              <li>Bring proof of who you are and that you are in the US legally (passport, visa, I-20 or DS-2019, I-94), your foreign license if you have one, your Social Security card or denial letter, and two proofs of your Pennsylvania address.</li>
+              <li>There is a knowledge test on a computer. Practice with the PA driver's manual site or a practice-test app.</li>
+              <li>A learner's permit and a PA ID cost about $35 to $45, and you pick one. With both, you can legally own a car in PA. Then practice with a licensed driver and take the road test.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-money">
+          <summary>Money and monthly costs</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>Plan for roughly $1,000 to $1,200 a month once you are settled.</li>
+              <li>One-time costs: furniture and your phone setup. New furniture is expensive, so check Facebook groups or buy from graduating students, and rent a moving van (U-Haul) for big items.</li>
+              <li>Regular costs: groceries, eating out at $10 to $20 a meal, and rent and utilities. For groceries, Aldi is cheapest, and Trader Joe's is easy if you do not cook much.</li>
+              <li>Watch your gas and electricity bills in winter, because of heating.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-food">
+          <summary>Food and dining</summary>
+          <div class="topic-body">
+            <h4>Asian</h4>
+            <ul class="bullets">
+              <li>Mala Hotpot, Yotea, Rose Tea Cafe, Kiku Sushi, Pusadee's Garden (Thai), Little Corner hotpot, Yue Bai Wei, and Tamarind.</li>
+            </ul>
+            <h4>Western and halal</h4>
+            <ul class="bullets">
+              <li>98K Halal Fried Chicken and Chick-fil-A.</li>
+              <li>Pittsburgh classics: Primanti Bros and Pamela's Diner.</li>
+            </ul>
+            <h4>On a budget</h4>
+            <ul class="bullets">
+              <li>Food trucks near the Tepper and Morewood parking area. Their location and hours change.</li>
+            </ul>
+            <h4>Coffee</h4>
+            <ul class="bullets">
+              <li>La Prima, De Fer, and Cafe Moulin.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-wear">
+          <summary>What to wear</summary>
+          <div class="topic-body">
+            <h4>Everyday</h4>
+            <ul class="bullets">
+              <li>Casual clothes are normal on campus, even t-shirts, shorts, and sneakers. Do not wear your gym clothes to class after a workout.</li>
+            </ul>
+            <h4>Event dress codes</h4>
+            <ul class="bullets">
+              <li>Business professional: a matching suit and polished dress shoes.</li>
+              <li>Business casual: ironed collared shirts or blouses, trousers or a skirt, and a blazer if you like. No jeans, sweatpants, t-shirts, sneakers, or flip flops.</li>
+            </ul>
+            <h4>Winter layers</h4>
+            <ul class="bullets">
+              <li>Buy thermal base layers, sweaters, and thick socks in Indonesia, and buy jackets here.</li>
+              <li>Wear layers: a thermal base layer, a sweater, a padded jacket in the middle, and a waterproof jacket on top.</li>
+              <li>Cover your head and ears with a beanie or earmuffs.</li>
+              <li>Good shoes matter most, because you walk a lot. Hiking or trekking boots with rubber soles work. Sneakers do not.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-shopping">
+          <summary>Shopping</summary>
+          <div class="topic-body">
+            <h4>Groceries</h4>
+            <ul class="bullets">
+              <li>Aldi is cheapest. Giant Eagle has the widest choice and is close to student housing.</li>
+              <li>Target also sells clothing and electronics and has a student discount. Trader Joe's is good for specialty items.</li>
+              <li>Costco is cheapest for buying in bulk, but you need a membership and a car.</li>
+            </ul>
+            <h4>Indonesian and Asian</h4>
+            <ul class="bullets">
+              <li>WFH and Many More in the Strip District, Panda in Squirrel Hill, and Seoul Market.</li>
+              <li>Wee delivers fresh groceries free on orders over $50.</li>
+            </ul>
+            <h4>Clothing</h4>
+            <ul class="bullets">
+              <li>Tanger Outlets (30 minutes away) and Grove City Outlets (1 hour away).</li>
+              <li>Facebook Marketplace and eBay for used items, Amazon for seasonal sales, and Marshall's, Ross, or TJ Maxx for affordable basics.</li>
+            </ul>
+            <h4>Home and second-hand</h4>
+            <ul class="bullets">
+              <li>Furniture: Marshall's, Ross, TJ Maxx, Ikea, Target, and Amazon.</li>
+              <li>Second-hand: church charity giveaways, Goodwill, student move-out sales posted in WhatsApp groups, and Facebook Marketplace.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-furniture">
+          <summary>Furniture and moving in</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>Once you have a place, order from Amazon a few days to two weeks before you arrive. Pick a delivery date when someone is there to receive it. Delivery is fast.</li>
+              <li>If your place has no furniture, buy a mattress first.</li>
+              <li>Check the ISCMU move-out sales first. Graduating students sell furniture cheap, and some give things away for free.</li>
+              <li>Rice cookers and Instant Pots are cheap on Facebook Marketplace.</li>
+              <li>CMU students get Amazon Prime Student free for a year.</li>
+              <li>Costco sells a 25 lb bag of jasmine rice for about $22, which is cheaper than most Asian markets.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-campus">
+          <summary>On campus</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>The Cohon University Center has a gym, a pool, and table tennis.</li>
+              <li>There are clubs for undergraduate and graduate students, Spring Carnival, and many CMU traditions.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-offcampus">
+          <summary>Things to do off campus</summary>
+          <div class="topic-body">
+            <h4>Free with your CMU card</h4>
+            <ul class="bullets">
+              <li>The Carnegie Museum of Natural History, the Duquesne Incline, and Phipps Conservatory.</li>
+            </ul>
+            <h4>Outdoors</h4>
+            <ul class="bullets">
+              <li>Schenley Park and Oval for pickleball, tennis, disc golf, and sledding in winter.</li>
+              <li>Frick Park, and Boyce Park for cheap beginner skiing.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-fun">
+          <summary>Fun in Pittsburgh and day trips</summary>
+          <div class="topic-body">
+            <h4>Around the city</h4>
+            <ul class="bullets">
+              <li>Downtown: Point State Park, the Monongahela Incline, the Strip District, and Market Square, which is great in winter with the ice rink.</li>
+              <li>Museums, free with your CMU card: the Carnegie Science Center, the Andy Warhol Museum, and the National Aviary.</li>
+              <li>Sports: Penguins hockey is fun and indoors, Steelers football is great but expensive, and the Pirates are worth it for the fireworks.</li>
+              <li>Streets to walk along: Walnut Street, Murray Avenue in Squirrel Hill, and Butler Street in Lawrenceville.</li>
+              <li>Concerts in summer and Broadway shows downtown. Parks: Schenley, Frick, and Highland.</li>
+            </ul>
+            <h4>Day trips</h4>
+            <ul class="bullets">
+              <li>Ohiopyle and Fallingwater, 1 hour.</li>
+              <li>Cleveland or Columbus, 2 hours. Niagara Falls, 3 hours.</li>
+              <li>Washington DC, 4 hours. Toronto, 5 hours, needs a Canada visa. Philadelphia, 5 hours, with good Indonesian food.</li>
+              <li>New York, 6 hours. Chicago, 8 hours.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-worship">
+          <summary>Places of worship</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>Islam: the Islamic Center of Pittsburgh, near campus, with Friday prayers and study sessions.</li>
+              <li>Protestant: Calvary Episcopal, Bellefield Presbyterian, and others in Oakland and Shadyside, mostly with Sunday services.</li>
+              <li>Catholic: St. Paul Cathedral in Oakland and St. Regis Parish, with daily and Sunday Mass.</li>
+              <li>Others: there are synagogues and other communities around the city. Ask ISCMU to help you find yours.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-health">
+          <summary>Health and insurance</summary>
+          <div class="topic-body">
+            <h4>Before you arrive</h4>
+            <ul class="bullets">
+              <li>Fill out the CMU HealthConnect form. Then get the required vaccines and a TB blood test (IGRA). In Indonesia, Prodia does both, and its app often has discounts.</li>
+              <li>Some vaccines need two doses about a month apart. You can get the second dose in Pittsburgh for free with campus insurance, so a tight timeline still works.</li>
+              <li>For family members who come with you, the main thing is up-to-date vaccine records. They do not need the IGRA.</li>
+            </ul>
+            <h4>Once you are here</h4>
+            <ul class="bullets">
+              <li>University Health Services handles medical care, vaccinations, and general health.</li>
+              <li>Counseling and Psychological Services (CaPS) offers free, confidential mental health support.</li>
+              <li>Student insurance covers roughly early August to the end of July. Keep your insurance details handy for claims.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="topic" data-key="g-free">
+          <summary>Free with your CMU card</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>City buses, once you register with your CMU email.</li>
+              <li>Entry to the Carnegie Museum of Natural History, the Duquesne Incline, and Phipps Conservatory.</li>
+              <li>The gym and pool at the Cohon University Center.</li>
+              <li>Bus 28X rides to and from the airport.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec" id="help" aria-labelledby="help-h">
+      <h2 id="help-h">Help and safety</h2>
+      <p class="lead">Tap a number to call it.</p>
+      <div class="boxes contacts" id="contacts"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-action="vcf">Save all numbers to my phone</button>
+      </div>
+
+      <h3>Stay safe</h3>
+      <ul class="bullets">
+        <li>Avoid going out alone on public transit late at night, after 9pm.</li>
+        <li>Carry pepper spray only to show as a warning. Never actually use it.</li>
+        <li>Check the plate number of an Uber or Lyft before you get in.</li>
+        <li>Keep a $1 bill separate, so you have something to hand over if anyone tries to rob you.</li>
+        <li>Do not give strangers your real name, address, or phone number.</li>
+        <li>In an emergency, call CMU Police on campus, or 911 anywhere in the US.</li>
+      </ul>
+    </section>
+
+    <div class="end">
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-action="print">Print or save as PDF</button>
+      </div>
+      <section class="disclaimer" aria-labelledby="note-h">
+        <h2 id="note-h">Please note</h2>
+        <p>This guide was put together by students to help you settle in, so some of it may be out of date or may not match your exact situation. Treat it as a friendly starting point, not official advice. Always confirm the important things, especially visa, legal, school, and money details, with CMU, your program, and the official sources before you act on them. This is a free, non-profit effort and we earn nothing from it. Any business, brand, landlord, or service named here is mentioned only because students found it useful, not because we sponsor or endorse them. Every choice is yours to make, and we cannot take responsibility for the outcome of any decision made based on this guide.</p>
+      </section>
+      <div class="actions">
+        <button type="button" class="btn btn-quiet" data-action="clear">Clear all ticks</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $=function(id){return document.getElementById(id);};
+  var KEY="iscmu-guide:";
+
+  /* ---------- data ---------- */
+
+  var PROGRAM_LABEL={first_year:"First-Year Undergraduate",masters:"Master's / Graduate",heinz:"Heinz College",tepper_mba:"Tepper MBA",mscf:"Computational Finance",phd:"PhD / Doctoral"};
+  var SEPARATE_CAL={heinz:1,tepper_mba:1,mscf:1,phd:1};
+
+  var HOODS=[
+    {k:"oakland",n:"North Oakland",loc:"The closest area and mostly walkable, right next to Pitt. Busy and full of students, a short walk to class.",groc:"A Giant Eagle and smaller markets nearby, plus CVS and convenience stores.",eat:"Cheap student eats and halal carts along Craig Street and Forbes Avenue."},
+    {k:"squirrel",n:"Squirrel Hill",loc:"Southeast of campus, a 20 to 30 minute walk or a short bus. Quiet and residential, the heart of the Jewish community, with the Murray and Forbes strip. Very popular with students.",groc:"Giant Eagle on Murray, Trader Joe's nearby, and Asian markets like Lotus Food and Many More for Indonesian staples.",eat:"Murray Avenue is packed: hotpot, ramen, boba, kosher delis, and more."},
+    {k:"shadyside",n:"Shadyside",loc:"North of campus, a 25 to 35 minute walk or a quick bus. Leafy and upscale, with the Walnut Street shops.",groc:"Giant Eagle and Trader Joe's close by, with Whole Foods in nearby East Liberty.",eat:"Walnut Street brunch spots, cafes, and restaurants, with coffee everywhere."},
+    {k:"bloomfield",n:"Bloomfield",loc:"Pittsburgh's Little Italy, north of campus, about a 10 to 15 minute bus. Lively, affordable, and walkable along Liberty Avenue.",groc:"Local grocers and an Asian market on Liberty, with a Giant Eagle nearby.",eat:"Italian classics, diners, Thai and Vietnamese spots, and late-night food on Liberty."},
+    {k:"eastliberty",n:"East Liberty",loc:"Northeast of campus, a 10 to 15 minute bus. Recently rebuilt, with bigger apartments and family houses with yards.",groc:"Trader Joe's, Whole Foods, Target, and Giant Eagle all here, the easiest area for shopping.",eat:"A growing scene from casual to trendy, plus cafes and a movie theater."},
+    {k:"friendship",n:"Friendship",loc:"A small, quiet pocket between Bloomfield and East Liberty, a 10 to 15 minute bus. Tree-lined and calm.",groc:"Shares Bloomfield and East Liberty stores, so Trader Joe's, Whole Foods, and Giant Eagle are close.",eat:"Walk to Liberty Avenue or the East Liberty restaurants nearby."},
+    {k:"highlandpark",n:"Highland Park",loc:"Northeast near the park and the zoo, a 15 to 25 minute bus or drive. Calm and leafy with houses and yards, popular with families, and a few CMU families live here.",groc:"About 10 minutes to Target, Trader Joe's, and Giant Eagle in East Liberty.",eat:"A small set of neighborhood cafes and restaurants, with East Liberty close."},
+    {k:"greenfield",n:"Greenfield",loc:"South of Squirrel Hill, a 15 to 25 minute bus. Quiet, residential, and often cheaper, good if you want more space.",groc:"Close to the Squirrel Hill Giant Eagle and local markets.",eat:"A few neighborhood spots, with Squirrel Hill's Murray Avenue a short hop away."},
+    {k:"pointbreeze",n:"Point Breeze",loc:"East of Squirrel Hill near Frick Park, a 20 to 30 minute bus. Quiet, green, and good for families.",groc:"Near the Squirrel Hill and East Liberty stores, including Giant Eagle and Trader Joe's.",eat:"A handful of cafes and restaurants, with Regent Square nearby."}
+  ];
+
+  var TUITION_NOTE="After this, dropping a course does not change your tuition.";
+  var EVENTS=[
+    // Fall 2026
+    {d:"2026-08-16",end:"2026-08-21",t:"First-Year Orientation",term:"fall",firstYearOnly:true},
+    {d:"2026-08-20",t:"Convocation (welcome ceremony)",term:"fall"},
+    {d:"2026-08-24",t:"First day of classes",term:"fall"},
+    {d:"2026-08-28",t:"Last day to add or drop a Mini-1 (a half-semester course)",term:"fall"},
+    {d:"2026-09-04",t:"Last day to add or drop a semester course",note:TUITION_NOTE,term:"fall"},
+    {d:"2026-09-07",t:"Labor Day, university closed",term:"fall"},
+    {d:"2026-10-09",t:"Last day of Mini-1 classes",term:"fall"},
+    {d:"2026-10-12",end:"2026-10-16",t:"Fall Break, no classes",term:"fall"},
+    {d:"2026-10-19",t:"First day of Mini-2 classes",term:"fall"},
+    {d:"2026-11-03",t:"Democracy Day, no daytime classes",term:"fall"},
+    {d:"2026-11-16",end:"2026-11-20",t:"Spring 2027 registration week",term:"fall"},
+    {d:"2026-11-25",end:"2026-11-27",t:"Thanksgiving Break, campus closed Nov 26 to 27",term:"fall"},
+    {d:"2026-12-04",t:"Last day of classes",term:"fall"},
+    {d:"2026-12-07",end:"2026-12-14",t:"Final exams",term:"fall"},
+    {d:"2026-12-16",t:"Fall grades due",term:"fall"},
+    // Winter break
+    {d:"2026-12-24",end:"2027-01-01",t:"Campus closed for the winter holidays",term:"winter"},
+    // Spring 2027
+    {d:"2027-01-18",t:"Martin Luther King Jr. Day, university closed",term:"spring"},
+    {d:"2027-01-19",t:"First day of classes",term:"spring"},
+    {d:"2027-02-01",t:"Last day to add or drop a semester course",note:TUITION_NOTE,term:"spring"},
+    {d:"2027-03-08",end:"2027-03-12",t:"Spring Break, no classes",term:"spring"},
+    {d:"2027-03-17",t:"Mid-semester grades due",term:"spring"},
+    {d:"2027-04-15",end:"2027-04-17",t:"Spring Carnival",term:"spring"},
+    {d:"2027-04-19",end:"2027-04-23",t:"Fall 2027 registration week",term:"spring"},
+    {d:"2027-04-30",t:"Last day of classes",term:"spring"},
+    {d:"2027-05-03",end:"2027-05-11",t:"Final exams",term:"spring"},
+    {d:"2027-05-16",t:"Commencement",term:"spring"},
+    {d:"2027-05-18",t:"Spring grades due",term:"spring"},
+    // Summer 2027
+    {d:"2027-05-17",t:"First day of summer session",term:"summer"},
+    {d:"2027-05-31",t:"Memorial Day, university closed",term:"summer"},
+    {d:"2027-06-18",t:"Juneteenth, university closed",term:"summer"},
+    {d:"2027-06-28",t:"First day of Mini-6 classes",term:"summer"},
+    {d:"2027-07-05",t:"Independence Day, university closed",term:"summer"},
+    {d:"2027-08-05",t:"Last day of summer classes",term:"summer"},
+    {d:"2027-08-06",t:"Summer final exams",term:"summer"},
+    {d:"2027-08-10",t:"Summer grades due",term:"summer"}
+  ];
+  var TERMS=[["fall","Fall 2026"],["winter","Winter break, 2026 to 2027"],["spring","Spring 2027"],["summer","Summer 2027"]];
+
+  var CONTACTS=[
+    {n:"CMU Police",p:"412 268 2323",note:"Campus emergencies and safe-walk escorts"},
+    {n:"Office of International Education",p:"412 268 5231",note:"Visa and immigration questions"},
+    {n:"University Health Services",p:"412 268 2157",note:"Medical care and vaccinations"},
+    {n:"Counseling (CaPS)",p:"412 268 2922",note:"Free, confidential mental health support"}
+  ];
+
+  /* Checklists. Every item has a short stable id, so ticks survive when the list changes. */
+  var FLY=[
+    {id:"flights",t:"Book your flights at least a month ahead to get normal prices."},
+    {id:"connections",t:"Leave at least 3 hours between connecting flights. Leave more time at your first US airport for the immigration lines. JFK is especially crowded."},
+    {id:"phone",t:"Set up a phone plan that works as soon as you land. Use roaming from your Indonesian provider, or a US eSIM such as Mint Mobile or Visible."},
+    {id:"power",t:"Pack a voltage adaptor and a spare charging cable. Only bring electronics rated 100 to 240V."},
+    {id:"clothes",t:"Buy thermal base layers, a sweater, and thick socks in Indonesia. Leave the bulky winter jacket at home and buy one here."},
+    {id:"bags",t:"Keep each bag under 23 kg. Aim for 21 kg to be safe. Bring bags in a few sizes so they fit inside each other in Pittsburgh."},
+    {id:"boxes",t:"Wrap any boxes in plastic to keep them dry, and stay within the airline size limit of about 62 inches (158 cm) total, length plus width plus height. You can throw the boxes away once you arrive."},
+    {id:"cash",t:"Carry some US dollars in cash for your first day, in case a card does not work."},
+    {id:"valas",t:"Open a Mandiri foreign-currency (valas) account before you leave. It makes transfers between your Indonesian and US accounts much easier."},
+    {id:"seeds",t:"Do not pack seeds or fresh leaves. US customs can search your bags and will not let them through."},
+    {id:"boa",t:"Book your Bank of America appointment now. The branch near campus fills up fast once everyone arrives."},
+    {id:"license",t:"If you stay more than a year and plan to drive, bring your Indonesian driver's license. It is accepted for about a year after you enter the US."}
+  ];
+
+  function docsList(s){
+    var a=[
+      {id:"passport",t:"Passport that is valid for at least six months after you enter the US, with your F-1 or J-1 visa inside."},
+      {id:"i20",t:"The original of your I-20 form (for an F-1 visa) or DS-2019 form (for a J-1 visa), the form CMU sends you."},
+      {id:"ds160",t:"Confirmation page of your DS-160 (the online visa application form)."},
+      {id:"sevis",t:"Receipt for your SEVIS fee (a US government fee for student visas, Form I-901)."},
+      {id:"interview",t:"Confirmation of your visa interview appointment."},
+      {id:"photo",t:"Visa photo that meets the photo requirements."},
+      {id:"funding",t:"Financial guarantee or scholarship letter."},
+      {id:"vaccines",t:"Vaccination record."}
+    ];
+    if(s.housing!=="on") a.push({id:"lease",t:"A copy of your lease, or proof of your Airbnb payment, to show where you will stay for now."});
+    a.push({id:"folder",t:"Keep the originals together in one folder, and save scanned copies to the cloud."});
+    a.push({id:"i94",t:"After you land, download and save your I-94 (the record of your entry to the US) from the CBP website."});
+    return a;
+  }
+
+  function weekList(s){
+    var a=[
+      {id:"phone",day:0,t:"Turn on your US phone service. Activate your eSIM or buy a SIM card."},
+      {id:"kbri",day:1,t:"Report your arrival to the Indonesian Embassy (KBRI). The report is called Lapor Kedatangan."},
+      {id:"bank",day:2,t:"Open a US bank account. The steps are in the <a href='#bank'>bank section</a> below."},
+      {id:"studentid",day:3,t:"Pick up your CMU student ID card."},
+      {id:"realid",day:5,t:"Apply for your Pennsylvania REAL ID (a state ID card)."}
+    ];
+    if(s.housing!=="on"){
+      if(s.housing==="undecided") a.push({id:"utilities",day:4,t:"Once you have a place off campus, set up utilities: electricity, gas, water, and internet."});
+      else a.push({id:"utilities",day:1,t:"Set up utilities for your place: electricity, gas, water, and internet."});
+    }
+    a.push({id:"credit",day:7,t:"Apply for a credit card once you have put money into your bank account."});
+    a.push({id:"ssn",day:5,t:"Apply for a Social Security Number (SSN) if your job needs one. If not, ask for a letter from the Social Security office saying you cannot get an SSN (a denial letter). You use the SSN or the denial letter for ID and driver's license steps."});
+    a.push({id:"permit",day:10,t:"If you stay more than a year, get a PA learner's permit and PA ID at PennDOT (the Pennsylvania driver and ID office). Go after you have your SSN or denial letter. No appointment needed."});
+    // stable sort by day
+    return a.map(function(it,i){return {it:it,i:i};})
+      .sort(function(x,y){return (x.it.day-y.it.day)||(x.i-y.i);})
+      .map(function(x){return x.it;});
+  }
+
+  /* ---------- helpers ---------- */
+
+  function escapeHTML(s){return String(s).replace(/[&<>"']/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
+  function stripTags(s){return String(s).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
+  function parseDate(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function fmtShort(s){return parseDate(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});}
+  function rangeLabel(ev){return ev.end?fmtShort(ev.d)+" to "+fmtShort(ev.end):fmtShort(ev.d);}
+  function fmtDow(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+  function daysBetween(a,b){return Math.round((b-a)/86400000);}
+  function plusDay(s){var d=parseDate(s);d.setDate(d.getDate()+1);return d;}
+  function pad(n){return String(n).padStart(2,"0");}
+  function icsDate(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
+  function isoOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function todayMidnight(){var t=new Date();t.setHours(0,0,0,0);return t;}
+  function plural(n,word){return n+" "+word+(n===1?"":"s");}
+  function hasOwn(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+
+  function icsText(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+  function buildICS(events,prefix){
+    if(prefix===undefined) prefix="CMU ";
+    var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ISCMU//ISCMU Guide//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+    var stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+    events.forEach(function(ev,i){
+      var start=icsDate(parseDate(ev.d));
+      var end=icsDate(ev.end?plusDay(ev.end):plusDay(ev.d)); // all-day, exclusive end date
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:iscmu-"+i+"-"+start+"@cmu");
+      lines.push("DTSTAMP:"+stamp);
+      lines.push("DTSTART;VALUE=DATE:"+start);
+      lines.push("DTEND;VALUE=DATE:"+end);
+      lines.push("SUMMARY:"+icsText(prefix+ev.t));
+      if(ev.note) lines.push("DESCRIPTION:"+icsText(ev.note));
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  function telClean(p){var c=p.replace(/[^\d]/g,"");if(c.charAt(0)==="1")c=c.slice(1);return "+1"+c;}
+  function vcText(s){return String(s).replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;");}
+  function vcard(c){return ["BEGIN:VCARD","VERSION:3.0","FN:"+vcText(c.n),"ORG:Carnegie Mellon University","TEL;TYPE=WORK,VOICE:"+telClean(c.p),"NOTE:"+vcText(c.note),"END:VCARD"].join("\r\n");}
+
+  function download(name,text,mime){
+    var blob=new Blob([text],{type:mime||"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},200);
+  }
+
+  var toastTimer;
+  function toast(msg){
+    var t=$("toast");
+    t.textContent=msg;t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove("show");},3200);
+  }
+
+  function save(name,val){try{localStorage.setItem(KEY+name,JSON.stringify(val));}catch(e){}}
+  function load(name){try{var v=localStorage.getItem(KEY+name);return v?JSON.parse(v):null;}catch(e){return null;}}
+
+  /* ---------- state ---------- */
+
+  var settings={program:"masters",arrival:"",housing:"undecided",family:false};
+  (function(){
+    var saved=load("settings");
+    if(!saved||typeof saved!=="object") return;
+    if(hasOwn(PROGRAM_LABEL,saved.program)) settings.program=saved.program;
+    if(typeof saved.arrival==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(saved.arrival)) settings.arrival=saved.arrival;
+    if(typeof saved.housing==="string") settings.housing=saved.housing;
+    settings.family=saved.family===true;
+  })();
+
+  var ticks=load("ticks");
+  if(!ticks||typeof ticks!=="object"||Array.isArray(ticks)) ticks={};
+
+  var openState={};   // details the reader opened or closed, by data-key
+  var nextTerm="fall";
+
+  function isHood(k){for(var i=0;i<HOODS.length;i++){if(HOODS[i].k===k)return true;}return false;}
+
+  /* ---------- settings controls ---------- */
+
+  function housingOptions(program){
+    var opts=[];
+    if(program==="first_year") opts.push(["on","On campus (dorm)"]);
+    HOODS.forEach(function(h){opts.push([h.k,h.n]);});
+    opts.push(["undecided","Not decided yet"]);
+    return opts;
+  }
+  function fillHousing(){
+    var sel=$("housing");
+    var opts=housingOptions(settings.program);
+    var keep=settings.program==="first_year"?"on":"undecided";
+    for(var i=0;i<opts.length;i++){if(opts[i][0]===settings.housing){keep=settings.housing;break;}}
+    while(sel.firstChild) sel.removeChild(sel.firstChild);
+    opts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
+    sel.value=keep;
+    settings.housing=keep;
+  }
+
+  /* ---------- rendering ---------- */
+
+  function arrivalSentence(s){
+    if(!s.arrival) return "";
+    var fy=s.program==="first_year";
+    var startKey=fy?"2026-08-16":"2026-08-24";
+    var when=" ("+fmtShort(startKey)+")";
+    var arr=parseDate(s.arrival);
+    var out=[];
+    var toFly=daysBetween(todayMidnight(),arr);
+    if(toFly>0) out.push("You fly in "+plural(toFly,"day")+".");
+    var buffer=daysBetween(arr,parseDate(startKey));
+    if(buffer<-30){
+      /* Arriving long after Fall started: count to the Spring 2027 start instead. */
+      var springKey="2027-01-19";
+      var sb=daysBetween(arr,parseDate(springKey));
+      var sw=" ("+fmtShort(springKey)+")";
+      if(sb>0) out.push("You land "+plural(sb,"day")+" before the first day of Spring classes"+sw+".");
+      else if(sb===0) out.push("You land on the first day of Spring classes"+sw+".");
+      else if(sb>=-30) out.push("You land "+plural(-sb,"day")+" after the first day of Spring classes"+sw+". Leave time to catch up.");
+      return out.join(" ");
+    }
+    if(buffer>0) out.push("You land "+plural(buffer,"day")+" before "+(fy?"orientation":"the first day of classes")+when+".");
+    else if(buffer===0) out.push("You land on "+(fy?"the first day of orientation":"the first day of classes")+when+".");
+    else out.push("You land "+plural(-buffer,"day")+" after "+(fy?"orientation starts":"the first day of classes")+when+". Leave time to catch up.");
+    return out.join(" ");
+  }
+
+  function checklistHTML(list,items,whenFn){
+    return items.map(function(it){
+      var id=list+":"+it.id;
+      var when=whenFn?'<span class="when">'+escapeHTML(whenFn(it))+'</span>':"";
+      return '<li><label class="check-row"><input type="checkbox" class="tick" data-list="'+list+'" data-id="'+escapeHTML(id)+'"'+(ticks[id]?" checked":"")+'>'
+        +'<span class="check-body">'+when+'<span class="check-text">'+it.t+'</span></span></label></li>';
+    }).join("");
+  }
+  function updateCount(list){
+    var boxes=$("list-"+list).querySelectorAll("input.tick");
+    var done=0;
+    for(var i=0;i<boxes.length;i++){if(boxes[i].checked)done++;}
+    $("count-"+list).textContent=done+" of "+boxes.length+" done";
+  }
+  function renderList(list,items,whenFn){
+    $("list-"+list).innerHTML=checklistHTML(list,items,whenFn);
+    updateCount(list);
+  }
+
+  function weekDate(s,day){var d=parseDate(s.arrival);d.setDate(d.getDate()+day);return d;}
+  function renderWeek(s){
+    var items=weekList(s);
+    var hasDate=!!s.arrival;
+    $("week-lead").textContent=hasDate
+      ?"Each task has a date, counted from your arrival date."
+      :"Set your arrival date in About you to see the real dates.";
+    renderList("week",items,function(it){
+      if(hasDate) return fmtDow(weekDate(s,it.day));
+      return it.day===0?"Arrival day":"Day "+(it.day+1);
+    });
+    $("week-actions").hidden=!hasDate;
+  }
+  function weekEvents(s){
+    if(!s.arrival) return [];
+    return weekList(s).map(function(it){return {d:isoOf(weekDate(s,it.day)),t:stripTags(it.t)};});
+  }
+
+  function calendarEvents(s){
+    var fy=s.program==="first_year";
+    return EVENTS.filter(function(e){return fy||!e.firstYearOnly;});
+  }
+  function renderCalendar(s){
+    var evs=calendarEvents(s);
+    var today=todayMidnight(), best=null;
+    evs.forEach(function(ev){
+      if(parseDate(ev.end||ev.d)>=today&&(!best||ev.d<best.d)) best=ev;
+    });
+    nextTerm=best?best.term:TERMS[0][0];
+    var html="";
+    TERMS.forEach(function(grp){
+      var inGrp=evs.filter(function(e){return e.term===grp[0];});
+      if(!inGrp.length) return;
+      html+='<details class="topic" data-key="cal-'+grp[0]+'"><summary>'+escapeHTML(grp[1])
+        +'<span class="sum-extra">'+plural(inGrp.length,"date")+'</span></summary><div class="topic-body"><ul class="dates">';
+      inGrp.forEach(function(ev){
+        html+='<li><span class="d">'+escapeHTML(rangeLabel(ev))+'</span><span class="ev">'+escapeHTML(ev.t)
+          +(ev.note?'<span class="ev-note">'+escapeHTML(ev.note)+'</span>':"")+'</span></li>';
+      });
+      html+='</ul></div></details>';
+    });
+    $("cal-terms").innerHTML=html;
+    var sep=!!SEPARATE_CAL[s.program];
+    $("sep-cal").hidden=!sep;
+    $("sep-name").textContent=sep?PROGRAM_LABEL[s.program]:"";
+  }
+
+  function renderProgram(s){
+    var fy=s.program==="first_year";
+    $("block-first-year").hidden=!fy;
+    $("block-grad").hidden=fy;
+    $("block-address").hidden=s.housing!=="on";
+  }
+
+  function renderFamily(s){
+    $("family").hidden=!s.family;
+    $("nav-family").hidden=!s.family;
+  }
+
+  function renderHoods(s){
+    var list=HOODS.slice(), pickName="";
+    for(var i=0;i<list.length;i++){
+      if(list[i].k===s.housing){pickName=list[i].n;list.unshift(list.splice(i,1)[0]);break;}
+    }
+    var lead=pickName
+      ?"You picked "+escapeHTML(pickName)+", so it comes first. The others are the areas where Indonesian and CMU students often live."
+      :"These are the areas where Indonesian and CMU students often live, from the closest to a short bus ride away.";
+    var html='<p>'+lead+'</p>';
+    list.forEach(function(h){
+      var pick=h.k===s.housing;
+      html+='<div class="hood'+(pick?" is-pick":"")+'"><h4>'+escapeHTML(h.n)+(pick?' <span class="pick">Your pick</span>':"")+'</h4>'
+        +'<p><strong>Location.</strong> '+escapeHTML(h.loc)+'</p>'
+        +'<p><strong>Groceries.</strong> '+escapeHTML(h.groc)+'</p>'
+        +'<p><strong>Eating out.</strong> '+escapeHTML(h.eat)+'</p></div>';
+    });
+    $("hoods-body").innerHTML=html;
+  }
+
+  function renderContacts(){
+    $("contacts").innerHTML=CONTACTS.map(function(c){
+      return '<div class="box"><h3>'+escapeHTML(c.n)+'</h3><p class="small">'+escapeHTML(c.note)+'</p>'
+        +'<a class="tel" href="tel:'+telClean(c.p)+'">'+escapeHTML(c.p)+'</a></div>';
+    }).join("");
+  }
+
+  function defaultOpen(key){
+    if(key.indexOf("cal-")===0) return key==="cal-"+nextTerm;
+    if(key==="g-hoods") return isHood(settings.housing);
+    return false;
+  }
+  function applyOpen(){
+    var all=document.querySelectorAll("details[data-key]");
+    for(var i=0;i<all.length;i++){
+      var d=all[i], k=d.getAttribute("data-key");
+      var want=hasOwn(openState,k)?openState[k]:defaultOpen(k);
+      if(d.open!==want) d.open=want;
+    }
+  }
+
+  function render(){
+    var s=settings;
+    var note=arrivalSentence(s);
+    $("arrival-note").textContent=note;
+    $("arrival-note").hidden=!note;
+    renderList("fly",FLY);
+    renderList("docs",docsList(s));
+    renderWeek(s);
+    renderCalendar(s);
+    renderProgram(s);
+    renderFamily(s);
+    renderHoods(s);
+    applyOpen();
+    refreshActive();
+  }
+
+  /* ---------- events ---------- */
+
+  function readControls(){
+    settings.program=$("set-program").value;
+    settings.arrival=$("arrival").value||"";
+    settings.housing=$("housing").value;
+    settings.family=$("bring-family").checked;
+  }
+  function onSettingsChange(e){
+    var prevHousing=settings.housing;
+    readControls();
+    if(e&&e.target&&e.target.id==="set-program") fillHousing();
+    if(settings.housing!==prevHousing&&isHood(settings.housing)) delete openState["g-hoods"];
+    save("settings",settings);
+    render();
+  }
+
+  $("set-program").value=settings.program;
+  fillHousing();
+  $("arrival").value=settings.arrival;
+  $("bring-family").checked=settings.family;
+  renderContacts();
+
+  $("set-program").addEventListener("change",onSettingsChange);
+  $("housing").addEventListener("change",onSettingsChange);
+  $("bring-family").addEventListener("change",onSettingsChange);
+  $("arrival").addEventListener("change",onSettingsChange);
+  $("arrival").addEventListener("input",onSettingsChange);
+
+  document.addEventListener("change",function(e){
+    var t=e.target;
+    if(!t||!t.classList||!t.classList.contains("tick")||!t.hasAttribute("data-id")) return;
+    var id=t.getAttribute("data-id");
+    if(t.checked) ticks[id]=true; else delete ticks[id];
+    save("ticks",ticks);
+    updateCount(t.getAttribute("data-list"));
+  });
+
+  var printSnap=null;
+  document.addEventListener("toggle",function(e){
+    var d=e.target;
+    if(printSnap||!d||!d.getAttribute) return;
+    var k=d.getAttribute("data-key");
+    if(k) openState[k]=d.open;
+  },true);
+
+  function openAllForPrint(){
+    if(printSnap) return;
+    printSnap=[];
+    var all=document.querySelectorAll("details");
+    for(var i=0;i<all.length;i++){printSnap.push([all[i],all[i].open]);all[i].open=true;}
+  }
+  function restoreAfterPrint(){
+    if(!printSnap) return;
+    var snap=printSnap;
+    snap.forEach(function(p){p[0].open=p[1];});
+    setTimeout(function(){printSnap=null;},120);
+  }
+  window.addEventListener("beforeprint",openAllForPrint);
+  window.addEventListener("afterprint",restoreAfterPrint);
+
+  document.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest?e.target.closest("[data-action]"):null;
+    if(!b) return;
+    var a=b.getAttribute("data-action");
+    if(a==="cal-ics"){
+      download("cmu-2026-2027-calendar.ics",buildICS(calendarEvents(settings)),"text/calendar;charset=utf-8");
+      toast("Calendar file saved. Open it to add the dates.");
+    }else if(a==="week-ics"){
+      if(!settings.arrival) return;
+      download("cmu-first-week.ics",buildICS(weekEvents(settings),""),"text/calendar;charset=utf-8");
+      toast("Calendar file saved. Open it to add the tasks.");
+    }else if(a==="vcf"){
+      download("cmu-numbers.vcf",CONTACTS.map(vcard).join("\r\n"),"text/vcard;charset=utf-8");
+      toast("Contacts file saved. Open it to add the 4 numbers.");
+    }else if(a==="print"){
+      openAllForPrint();
+      setTimeout(function(){window.print();},60);
+    }else if(a==="clear"){
+      if(!window.confirm("Clear all ticks in every checklist?")) return;
+      ticks={};
+      save("ticks",ticks);
+      render();
+      toast("All ticks cleared.");
+    }
+  });
+
+  /* ---------- section navigation ---------- */
+
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var navList=document.querySelector(".toc ol");
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var activeId="";
+  function setActive(id){
+    if(id===activeId) return;
+    activeId=id;
+    navLinks.forEach(function(a){
+      if(a.getAttribute("href")==="#"+id){
+        a.setAttribute("aria-current","true");
+        if(navList.scrollWidth>navList.clientWidth+1){
+          var left=a.offsetLeft-16;
+          if(navList.scrollTo) navList.scrollTo({left:left,behavior:reduceMotion?"auto":"smooth"});
+          else navList.scrollLeft=left;
+        }
+      }else{
+        a.removeAttribute("aria-current");
+      }
+    });
+  }
+  var sections=navLinks.map(function(a){return $(a.getAttribute("href").slice(1));}).filter(Boolean);
+  function refreshActive(){
+    // pick the last visible section whose top is above 35% of the viewport
+    var line=window.innerHeight*0.35, current=sections[0]?sections[0].id:"";
+    for(var i=0;i<sections.length;i++){
+      var sec=sections[i];
+      if(sec.hidden) continue;
+      if(sec.getBoundingClientRect().top<=line) current=sec.id;
+    }
+    setActive(current);
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(){refreshActive();},{rootMargin:"-35% 0px -60% 0px",threshold:0});
+    sections.forEach(function(sec){io.observe(sec);});
+  }else{
+    window.addEventListener("scroll",refreshActive,{passive:true});
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
