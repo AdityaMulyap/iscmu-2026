@@ -1,0 +1,72 @@
+---
+title: ISCMU Guide
+nav: guide
+strip: jakarta-becak
+batik: kawung
+styles: guide
+scripts: guide
+subnav: guide-nav
+---
+<main id="main" class="g-main">
+  <header class="g-cover">
+    <img class="g-cover-img" src="img/pittsburgh-skyline.jpg" width="1800" height="993" alt="Downtown Pittsburgh" fetchpriority="high">
+    <div class="g-cover-shade" aria-hidden="true"></div>
+    <div class="wrap g-cover-inner">
+      <h1 class="in d1">ISCMU Guide</h1>
+      <p class="in d2">Welcome! Information for incoming students.</p>
+    </div>
+  </header>
+
+  <div class="wrap g-page">
+    <section class="g-sec g-toc in d3" id="contents" aria-labelledby="toc-h">
+      <h2 id="toc-h">Table of Contents</h2>
+      <ol class="rows toc-rows">
+        <li><a class="row" href="travel.html"><span class="row-k"><span class="toc-n">01</span>Travel to US</span><span class="row-v">Visa, Documents, Before you fly, Your first week</span></a></li>
+        <li><a class="row" href="housing.html"><span class="row-k"><span class="toc-n">02</span>Housing and Accommodations</span><span class="row-v">Recommended neighborhoods, CMU Off-Campus Listing Marketplace, Facebook groups, Websites, Spotting scams, Offline tour, Searching for roommate, What it costs, Check the landlord first, Renting from Indonesia, Furniture and moving in</span></a></li>
+        <li><a class="row" href="money.html"><span class="row-k"><span class="toc-n">03</span>Expenses, Banking, Mobile</span><span class="row-v">Banking, Mobile, Expenses, Shopping</span></a></li>
+        <li><a class="row" href="academic.html"><span class="row-k"><span class="toc-n">04</span>Academic Life</span><span class="row-v">What you should know, Use TA office hours, Talking to professors, Tips and tricks, For your program, CMU dates 2026 to 2027, On campus, Free with your CMU card</span></a></li>
+        <li><a class="row" href="family.html"><span class="row-k"><span class="toc-n">05</span>Bring Family</span><span class="row-v">Before you leave Indonesia, Flying with young children, When you land, Housing and schools, Getting set up</span></a></li>
+        <li><a class="row" href="fun.html"><span class="row-k"><span class="toc-n">06</span>Fun in Pittsburgh</span><span class="row-v">Around the city, Food, Surrounding Pittsburgh</span></a></li>
+        <li><a class="row" href="safety.html"><span class="row-k"><span class="toc-n">07</span>Safety</span><span class="row-v">Emergency numbers, Stay safe</span></a></li>
+        <li><a class="row" href="living.html"><span class="row-k">Living in Pittsburgh</span><span class="row-v">Getting around, What to wear, Places of worship, Health and insurance</span></a></li>
+      </ol>
+    </section>
+
+    <section class="g-sec" id="about" aria-labelledby="about-h">
+      <h2 id="about-h" class="rv">About you</h2>
+      <div class="panel">
+        <div class="fields">
+          <div class="field">
+            <label for="set-program">Program</label>
+            <select id="set-program">
+              <option value="first_year">First-Year (Undergraduate)</option>
+              <option value="masters" selected>Master's / Graduate</option>
+              <option value="heinz">Heinz College (Master's)</option>
+              <option value="tepper_mba">Tepper MBA</option>
+              <option value="mscf">Computational Finance (MSCF)</option>
+              <option value="phd">PhD / Doctoral</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="arrival">Arrival date</label>
+            <input type="date" id="arrival" value="">
+          </div>
+          <div class="field field-wide">
+            <label for="housing">Where you will live</label>
+            <select id="housing"></select>
+          </div>
+        </div>
+        <p class="saved-note">Nothing is sent anywhere. Your choices and ticks stay in this browser on this device.</p>
+      </div>
+      <p class="arrival-note" id="arrival-note" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="g-sec" id="note" aria-labelledby="note-h">
+      <h2 id="note-h" class="rv">Please note</h2>
+      <p class="disclaimer">This guide was put together by students to help you settle in, so some of it may be out of date or may not match your exact situation. Treat it as a friendly starting point, not official advice. Always confirm the important things, especially visa, legal, school, and money details, with CMU, your program, and the official sources before you act on them. This is a free, non-profit effort and we earn nothing from it. Any business, brand, landlord, or service named here is mentioned only because students found it useful, not because we sponsor or endorse them. Every choice is yours to make, and we cannot take responsibility for the outcome of any decision made based on this guide.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-quiet" data-action="clear">Clear all ticks</button>
+      </div>
+    </section>
+  </div>
+</main>

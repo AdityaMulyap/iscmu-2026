@@ -1,0 +1,124 @@
+---
+title: Travel to US
+nav: guide
+strip: java-andong
+batik: motif-b
+styles: guide
+scripts: guide
+subnav: guide-nav
+---
+<main id="main" class="g-main">
+  <div class="wrap g-page">
+    <header class="page-head">
+      <p class="eyebrow in">Chapter 01</p>
+      <h1 class="in d1">Travel to US</h1>
+    </header>
+    <svg class="route in d2" id="route" viewBox="0 0 380 124" aria-hidden="true" focusable="false">
+      <path class="arc" id="route-path" d="M28 92 Q190 -14 352 92"/>
+      <circle class="dot-from" cx="28" cy="92" r="6"/>
+      <circle class="dot-to" cx="352" cy="92" r="6.5"/>
+      <text x="6" y="118">Indonesia</text>
+      <text x="374" y="118" text-anchor="end">Pittsburgh</text>
+      <g id="plane" transform="translate(190 39)">
+        <path class="plane" d="M11 0 L2.5 -1.8 L-3 -9 L-6 -9 L-2.5 -1.8 L-7.5 -1.5 L-9.5 -4.5 L-11.5 -4.5 L-10 0 L-11.5 4.5 L-9.5 4.5 L-7.5 1.5 L-2.5 1.8 L-6 9 L-3 9 L2.5 1.8 Z"/>
+      </g>
+    </svg>
+    <nav class="otp in d3" aria-labelledby="otp-h">
+      <p class="k" id="otp-h">On this page</p>
+      <ul>
+        <li><a href="#visa">Visa</a></li>
+        <li><a href="#docs">Documents</a></li>
+        <li><a href="#fly">Before you fly</a></li>
+        <li><a href="#week">Your first week</a></li>
+      </ul>
+    </nav>
+
+    <section class="part" id="visa" aria-labelledby="visa-h">
+      <h2 id="visa-h" class="rv">Visa</h2>
+      <h3 class="k">Process</h3>
+      <ol class="steps">
+        <li>Receive your I-20 (F-1) or DS-2019 (J-1) from CMU.</li>
+        <li>Fill out and pay for the DS-160 online at <a href="https://id.usembassy.gov/visas/nonimmigrant-visas/" target="_blank" rel="noopener">id.usembassy.gov</a>, then print the confirmation. You can pay in cash at CIMB or by bank transfer.</li>
+        <li>Register and pay the SEVIS fee (I-901) at <a href="https://fmjfee.com/i901fee/index.html" target="_blank" rel="noopener">fmjfee.com</a>, then print the receipt.</li>
+        <li>Book your visa interview at <a href="http://www.ustraveldocs.com/id" target="_blank" rel="noopener">ustraveldocs.com/id</a> and print the appointment.</li>
+      </ol>
+
+      <div class="topics">
+        <details class="topic" data-key="visa-interview">
+          <summary>Visa interview</summary>
+          <div class="topic-body">
+            <h4 class="k">Documents</h4>
+            <ul class="bullets">
+              <li>Original I-20 or DS-2019</li>
+              <li>DS-160 form</li>
+              <li>SEVIS fee receipt (I-901)</li>
+              <li>Interview appointment confirmation</li>
+              <li>Current and previous passports, valid at least six months beyond your entry to the US</li>
+              <li>Photograph</li>
+              <li>Financial guarantee or scholarship letter</li>
+            </ul>
+            <h4 class="k">Tips</h4>
+            <ul class="bullets">
+              <li>(For F-1 and F-2) Pay the reciprocity fee.</li>
+              <li>Bring supporting documents about your study.</li>
+              <li>Bring supporting documents that show your financial resources.</li>
+              <li>Show that you will return to your home country after your studies are complete.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="topic" data-key="visa-recent">
+          <summary>What recent students saw</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>The I-20 or DS-2019 took about 4 to 5 weeks to arrive, sometimes longer. Plan around it.</li>
+              <li>Book your interview as soon as your I-20 arrives. Recently, it took about one to three weeks from the interview to having the visa in hand.</li>
+              <li>Social media checks are now standard. Clean up your accounts before you even fill out the DS-160. Many people got a yellow slip (form 221g), which was only a social media review, and still had the visa within about a week.</li>
+              <li>Flights sell out and many go through Japan, so book early.</li>
+              <li>Most LPDP students this year got an F-1 visa, but it depends on the wording in your Letter of Guarantee.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="topic" data-key="visa-j1">
+          <summary>If you are on a J-1</summary>
+          <div class="topic-body">
+            <ul class="bullets">
+              <li>If your visa expires before your program ends, you only need to renew it if you plan to leave the US and come back after it expires.</li>
+              <li>Academic Training lets you work after your studies for up to 18 months, or the length of your study, whichever is shorter. If you study for 12 months, your Academic Training is 12 months. If you study for 21 months, it is 18 months.</li>
+              <li>A J-1 visa requires you to go back to your home country for at least 2 years. This does not affect LPDP requirements.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="part" id="docs" aria-labelledby="docs-h">
+      <h2 id="docs-h" class="rv">Documents</h2>
+      <p class="count" id="count-docs" aria-live="polite"></p>
+      <ul class="checklist" id="list-docs"></ul>
+    </section>
+
+    <section class="part" id="fly" aria-labelledby="fly-h">
+      <h2 id="fly-h" class="rv">Before you fly</h2>
+      <p class="count" id="count-fly" aria-live="polite"></p>
+      <ul class="checklist" id="list-fly"></ul>
+    </section>
+
+    <section class="part" id="week" aria-labelledby="week-h">
+      <h2 id="week-h" class="rv">Your first week</h2>
+      <p class="g-lead" id="week-lead"></p>
+      <p class="count" id="count-week" aria-live="polite"></p>
+      <ul class="checklist" id="list-week"></ul>
+      <div class="actions" id="week-actions" hidden>
+        <button type="button" class="btn btn-primary" data-action="week-ics">Add these tasks to my calendar</button>
+      </div>
+    </section>
+
+    <div class="page-end">
+      <div class="actions">
+        <button type="button" class="btn btn-quiet" data-action="print">Print or save as PDF</button>
+      </div>
+      <p class="note-link"><a href="guide.html#note">Please note</a></p>
+      <nav class="pager" aria-label="Chapters"><a class="prev" href="guide.html">ISCMU Guide</a><a class="next" href="housing.html">Housing and Accommodations</a></nav>
+    </div>
+  </div>
+</main>
