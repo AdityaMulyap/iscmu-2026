@@ -2,7 +2,7 @@
 
 The website of Indonesian Students at Carnegie Mellon University (ISCMU).
 
-Website: https://adityamulyap.github.io/iscmu-guide/
+Website: https://adityamulyap.github.io/iscmu-2026/
 
 ## Pages
 
