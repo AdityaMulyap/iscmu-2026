@@ -26,7 +26,7 @@ PARTIALS = SRC / "partials"
 ART = SRC / "art"
 
 NAV_ITEMS = ("home", "about", "events", "guide")
-FONTS = "https://fonts.googleapis.com/css2?family=ABeeZee&family=Inter:wght@400;600&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
 
 
 class PageError(Exception):
