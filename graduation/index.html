@@ -164,12 +164,9 @@ h2 { letter-spacing:-1px; }
 .feast { position:absolute; left:700px; top:200px; width:1180px; height:880px; overflow:visible; }
 @keyframes serve { from { opacity:0; transform:translateY(-70px); } }
 @keyframes steam { 0% { opacity:0; transform:translateY(18px); } 35% { opacity:.8; } 100% { opacity:0; transform:translateY(-44px); } }
-.dish { animation:serve .7s cubic-bezier(.34,1.4,.64,1) both; }
-.s0 { animation-delay:.25s; } .s1 { animation-delay:.5s; } .s2 { animation-delay:.75s; } .s3 { animation-delay:1s; } .s4 { animation-delay:1.2s; } .s5 { animation-delay:1.4s; }
 .steam path { fill:none; stroke:#F8E7E2; stroke-width:7; stroke-linecap:round; opacity:0; animation:steam 3.8s ease-in-out infinite; }
 .light h1 { color:#8C2A2B; font-size:96px; }
 @keyframes toss { from { opacity:0; transform:translateY(460px) rotate(-220deg); } }
-@keyframes bob { from { transform:translateY(-10px) rotate(-4deg); } to { transform:translateY(12px) rotate(5deg); } }
 @keyframes wag { from { transform:rotate(-7deg); } to { transform:rotate(10deg); } }
 @keyframes say { 0%, 100% { opacity:0; } 40%, 70% { opacity:1; } }
 .toss, .bob, .tail { transform-box:fill-box; transform-origin:50% 50%; }
@@ -180,6 +177,20 @@ h2 { letter-spacing:-1px; }
 .tail { transform-origin:50% 100%; animation:wag .45s ease-in-out infinite alternate; }
 .waves path { opacity:0; animation:say 1.8s ease-in-out infinite; }
 .w0 { animation-delay:1.6s; } .w1 { animation-delay:1.85s; } .w2 { animation-delay:2.1s; }
+/* Motion that keeps going after each piece has arrived. Each loop starts from rest, so there is no jump. */
+@keyframes drifta { 0%, 100% { transform:none; } 50% { transform:translateY(-10px) rotate(.7deg); } }
+@keyframes driftb { 0%, 100% { transform:none; } 50% { transform:translateY(9px) rotate(-.7deg); } }
+@keyframes hop { 0%, 55%, 100% { transform:none; } 28% { transform:translateY(-12px); } }
+@keyframes breathe { 0%, 100% { transform:none; } 50% { transform:translateY(-7px); } }
+.photos .pha { animation:deala 1.3s cubic-bezier(.16,1,.3,1) both, drifta 5s ease-in-out infinite; }
+.photos .phb { animation:dealb 1.3s cubic-bezier(.16,1,.3,1) both, driftb 5.6s ease-in-out infinite; }
+.photos .q0 { animation-delay:.2s, 2.4s; } .photos .q1 { animation-delay:.4s, 2.9s; } .photos .q2 { animation-delay:.6s, 3.4s; } .photos .q3 { animation-delay:.8s, 3.9s; }
+.dish { animation:serve .7s cubic-bezier(.34,1.4,.64,1) both, hop 3.2s ease-in-out infinite; }
+.s0 { animation-delay:.25s, 2.4s; } .s1 { animation-delay:.5s, 2.4s; } .s2 { animation-delay:.75s, 2.4s; } .s3 { animation-delay:1s, 2.9s; } .s4 { animation-delay:1.2s, 3.2s; } .s5 { animation-delay:1.4s, 3.5s; }
+#speech .s0 { animation-name:serve, none; }
+#speech .s2 { animation-name:serve, breathe; animation-duration:.7s, 1.4s; }
+@keyframes bob { from { transform:translateY(-22px) rotate(-9deg); } to { transform:translateY(22px) rotate(9deg); } }
+.steam path { animation-duration:3s; }
 .t0 { animation-delay:2s; } .t1 { animation-delay:2.9s; } .t2 { animation-delay:2.4s; } .t3 { animation-delay:2.2s; } .t4 { animation-delay:3.3s; } .t5 { animation-delay:2.6s; } .t6 { animation-delay:3.6s; }
 </style>
 <style>
