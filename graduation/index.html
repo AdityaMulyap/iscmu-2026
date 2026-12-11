@@ -243,9 +243,16 @@ h2 { letter-spacing:-1px; }
   @media (max-width: 899.98px) { #vw-home { position: static; margin-right: 8px } #vw-home .l { display: none } #vw-home .s { display: inline } }
   @media (max-width: 479.98px) { #vw-bar { gap: 6px } #vw-bar button, #vw-home { padding: 0 10px } #vw-home { margin-right: 2px } #vw-count { min-width: 56px } }
   @media (max-width: 899.98px) { #vw-stamp { display: none } }
-  @media (max-width: 479.98px) { #vw-full { display: none } }
+  @media (max-width: 479.98px) { #vw-all { display: none } }
   :fullscreen #vw-bar { display: none }
   :fullscreen #vw-deck { bottom: 0 }
+  :-webkit-full-screen #vw-bar { display: none }
+  :-webkit-full-screen #vw-deck { bottom: 0 }
+  /* Browsers with no full screen (iPhone): the bar hides and the slide fills the window. */
+  body.present #vw-bar { display: none }
+  body.present #vw-deck { bottom: 0 }
+  #vw-exit { display: none; position: fixed; right: 10px; top: 10px; z-index: 5; height: 44px; padding: 0 14px; font: 16px/1 'Open Sans', Arial, sans-serif; color: #F8E7E2; background: rgba(27,8,9,.72); border: 1px solid #5A2A2B; border-radius: 8px; cursor: pointer }
+  body.present #vw-exit { display: block }
 
   @page { size: 1920px 1080px; margin: 0 }
   @media print {
@@ -418,6 +425,7 @@ h2 { letter-spacing:-1px; }
 <button id="vw-next" aria-label="Next slide">&#8594;</button>
 <button id="vw-all">All slides</button>
 <button id="vw-full">Full screen</button>
+<button id="vw-exit">Exit full screen</button>
 <span id="vw-stamp">Updated 11 Dec 2026</span>
 </nav>
 <script>
@@ -426,7 +434,7 @@ h2 { letter-spacing:-1px; }
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { [].forEach.call(document.querySelectorAll('#vw-deck svg'), function (g) { if (g.pauseAnimations) g.pauseAnimations(); }); }
   var root = document.documentElement, body = document.body, i = 0;
   function fit() {
-    var h = innerHeight - (document.fullscreenElement ? 0 : 56);
+    var h = innerHeight - (isFull() ? 0 : 56);
     root.style.setProperty('--z', Math.min(innerWidth / 1920, h / 1080));
     var deck = document.getElementById('vw-deck'); deck.scrollTop = deck.scrollLeft = 0;
     var cols = Math.max(1, Math.min(5, Math.floor((innerWidth - 32) / 336)));
@@ -456,11 +464,21 @@ h2 { letter-spacing:-1px; }
     document.getElementById('vw-all').textContent = on ? 'One slide' : 'All slides';
     if (on) slides[i].scrollIntoView({ block: 'center' });
   }
-  function full() { document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen(); }
+  function nativeFull() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function isFull() { return nativeFull() || body.classList.contains('present'); }
+  function present(on) { body.classList.toggle('present', on); fit(); }
+  function full() {
+    var ask = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (nativeFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (body.classList.contains('present')) present(false);
+    else if (ask) { var done = ask.call(root); if (done && done.catch) done.catch(function () { present(true); }); }
+    else present(true);
+  }
   document.getElementById('vw-prev').onclick = function () { go(i - 1); };
   document.getElementById('vw-next').onclick = function () { go(i + 1); };
   document.getElementById('vw-all').onclick = function () { grid(!body.classList.contains('grid')); };
   document.getElementById('vw-full').onclick = full;
+  document.getElementById('vw-exit').onclick = function () { present(false); };
   document.getElementById('vw-deck').onclick = function (e) {
     var s = e.target.closest('#vw-deck > section');
     if (!s) return;
@@ -476,6 +494,7 @@ h2 { letter-spacing:-1px; }
     else if (k === 'End') go(slides.length - 1);
     else if (k === 'g' || k === 'G') grid(!body.classList.contains('grid'));
     else if (k === 'Escape' && body.classList.contains('grid')) grid(false);
+    else if (k === 'Escape' && body.classList.contains('present')) present(false);
     else if (k === 'f' || k === 'F') full();
   });
   var x0 = null;
@@ -488,6 +507,7 @@ h2 { letter-spacing:-1px; }
   addEventListener('resize', fit);
   document.getElementById('vw-deck').addEventListener('scroll', function () { if (this.scrollTop || this.scrollLeft) this.scrollTop = this.scrollLeft = 0; });
   document.addEventListener('fullscreenchange', fit);
+  document.addEventListener('webkitfullscreenchange', fit);
   fit();
   var start = slides.findIndex(function (s) { return '#' + s.id === location.hash; });
   go(start < 0 ? 0 : start);
